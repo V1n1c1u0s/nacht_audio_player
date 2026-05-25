@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../providers/navigation_provider.dart';
-
+import '../widgets/mini_player.dart';
+import 'library_page.dart';
 
 class MainScreen extends ConsumerWidget {
   const MainScreen({super.key});
@@ -19,7 +19,7 @@ class MainScreen extends ConsumerWidget {
           IndexedStack(
             index: selectedIndex,
             children: const [
-              Center(child: Text('Coming Soon')), // My Library
+              LibraryPage(),
               Center(child: Text('Coming Soon')), // Search
               Center(child: Text('Coming Soon')), // Download
               Center(child: Text('Coming Soon')), // Settings
@@ -27,7 +27,7 @@ class MainScreen extends ConsumerWidget {
           ),
           const Align(
             alignment: Alignment.bottomCenter,
-            child: Text('Coming Soon'),
+            child: MiniPlayer(),
           ),
         ],
       ),
